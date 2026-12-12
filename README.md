@@ -78,3 +78,7 @@ The pure logic (`core/LandoModel`, `core/PathUtil`) has no IDE dependencies and 
 
 The interpreter setup follows the approach the
 [DDEV plugin](https://github.com/ddev/ddev-intellij-plugin) used before it switched to `ddev exec`.
+
+## License
+
+Copyright 2026 Florian Patruck. Licensed under the [Apache License 2.0](LICENSE).
