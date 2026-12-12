@@ -1,0 +1,45 @@
+<idea-plugin>
+    <id>io.github.florianpat.lando</id>
+    <name>Lando</name>
+    <vendor url="https://github.com/florianPat">Florian Patruck</vendor>
+    <description><![CDATA[
+        Integrates <a href="https://lando.dev">Lando</a> 3 apps into JetBrains IDEs: start, stop and rebuild apps,
+        run tooling, import and export databases, and configure PhpStorm's PHP interpreter, path mappings,
+        Xdebug server and data sources from the running containers.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends optional="true" config-file="lando-php.xml">com.jetbrains.php</depends>
+    <depends optional="true" config-file="lando-database.xml">com.intellij.database</depends>
+
+    <extensionPoints>
+        <extensionPoint qualifiedName="io.github.florianpat.lando.ideConfigurator"
+                        interface="io.github.florianpat.lando.LandoIdeConfigurator" dynamic="true"/>
+    </extensionPoints>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="Lando" displayType="BALLOON"/>
+        <postStartupActivity implementation="io.github.florianpat.lando.LandoStartupActivity"/>
+        <configurationType implementation="io.github.florianpat.lando.run.LandoRunConfigurationType"/>
+    </extensions>
+
+    <actions>
+        <group id="Lando.Menu" text="Lando" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="Lando.Start" class="io.github.florianpat.lando.actions.LandoStartAction" text="Start"/>
+            <action id="Lando.Stop" class="io.github.florianpat.lando.actions.LandoStopAction" text="Stop"/>
+            <action id="Lando.Restart" class="io.github.florianpat.lando.actions.LandoRestartAction" text="Restart"/>
+            <action id="Lando.Rebuild" class="io.github.florianpat.lando.actions.LandoRebuildAction" text="Rebuild…"/>
+            <action id="Lando.PowerOff" class="io.github.florianpat.lando.actions.LandoPowerOffAction" text="Power Off All Apps"/>
+            <separator/>
+            <action id="Lando.OpenUrl" class="io.github.florianpat.lando.actions.LandoOpenUrlAction" text="Open in Browser"/>
+            <action id="Lando.RunTooling" class="io.github.florianpat.lando.actions.LandoRunToolingAction" text="Run Tooling…"/>
+            <action id="Lando.ToggleXdebug" class="io.github.florianpat.lando.actions.LandoToggleXdebugAction" text="Toggle Xdebug"/>
+            <separator/>
+            <action id="Lando.ImportDatabase" class="io.github.florianpat.lando.actions.LandoImportDatabaseAction" text="Import Database…"/>
+            <action id="Lando.ExportDatabase" class="io.github.florianpat.lando.actions.LandoExportDatabaseAction" text="Export Database"/>
+            <separator/>
+            <action id="Lando.ConfigureIde" class="io.github.florianpat.lando.actions.LandoConfigureIdeAction" text="Configure IDE for Lando"/>
+        </group>
+    </actions>
+</idea-plugin>

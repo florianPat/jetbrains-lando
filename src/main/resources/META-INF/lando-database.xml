@@ -1,0 +1,5 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="io.github.florianpat.lando">
+        <ideConfigurator implementation="io.github.florianpat.lando.database.LandoDatabaseConfigurator"/>
+    </extensions>
+</idea-plugin>

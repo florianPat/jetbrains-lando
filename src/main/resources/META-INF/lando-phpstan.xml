@@ -1,0 +1,5 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="io.github.florianpat.lando">
+        <ideConfigurator id="phpstan" order="after php" implementation="io.github.florianpat.lando.php.LandoPhpStanConfigurator"/>
+    </extensions>
+</idea-plugin>

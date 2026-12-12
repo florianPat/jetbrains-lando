@@ -1,0 +1,3 @@
+<idea-plugin>
+    <depends optional="true" config-file="lando-php-docker.xml">org.jetbrains.plugins.phpstorm-docker</depends>
+</idea-plugin>

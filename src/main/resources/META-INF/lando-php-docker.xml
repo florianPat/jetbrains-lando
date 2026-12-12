@@ -1,0 +1,8 @@
+<idea-plugin>
+    <depends>org.jetbrains.plugins.phpstorm-remote-interpreter</depends>
+    <depends>Docker</depends>
+    <depends optional="true" config-file="lando-phpstan.xml">com.intellij.php.tools.quality.phpstan</depends>
+    <extensions defaultExtensionNs="io.github.florianpat.lando">
+        <ideConfigurator id="php" implementation="io.github.florianpat.lando.php.LandoPhpConfigurator"/>
+    </extensions>
+</idea-plugin>
